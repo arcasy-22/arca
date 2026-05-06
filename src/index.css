@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #0a0e27;
+  --color-navy-800: #0f1535;
+  --color-navy-700: #141b3d;
+  --color-navy-600: #1a2347;
+  --color-copper-400: #cf884a;
+  --color-copper-500: #c87842;
+  --color-copper-600: #a85f31;
+  --color-gold-400: #f0b66f;
+  --color-gold-500: #d98a45;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', 'Montserrat', sans-serif;
+  background-color: #0a0e27;
+  color: #cbd5e1;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e27;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #cf884a, #c87842);
+  border-radius: 4px;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(15, 21, 53, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(207, 136, 74, 0.16);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card:hover {
+  border-color: rgba(207, 136, 74, 0.42);
+  box-shadow: 0 8px 40px rgba(200, 120, 66, 0.12);
+}
+
+/* Copper gradient */
+.copper-gradient {
+  background: linear-gradient(135deg, #f0b66f 0%, #cf884a 45%, #c87842 72%, #a85f31 100%);
+}
+
+.copper-gradient-hover:hover {
+  background: linear-gradient(135deg, #f7c585, #cf884a, #c87842);
+}
+
+/* Text gradient */
+.text-copper-gradient {
+  background: linear-gradient(135deg, #f0b66f 0%, #cf884a 52%, #c87842 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.copper-glow {
+  box-shadow: 0 0 20px rgba(207, 136, 74, 0.32), 0 0 40px rgba(200, 120, 66, 0.12);
+}
+
+.copper-glow-strong {
+  box-shadow: 0 0 30px rgba(207, 136, 74, 0.48), 0 0 60px rgba(200, 120, 66, 0.22);
+}
+
+/* Animated background particles */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(1deg); }
+  66% { transform: translateY(5px) rotate(-1deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Magnetic button */
+.magnetic-btn {
+  transform: translateZ(0);
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .magnetic-btn {
+    transform: none !important;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(207, 136, 74, 0.16);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Success checkmark */
+@keyframes draw-check {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes scale-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.check-circle {
+  animation: scale-in 0.4s ease-out forwards;
+}
+
+.check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: draw-check 0.5s 0.3s ease-out forwards;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(207, 136, 74, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(207, 136, 74, 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ROI calculator slider */
+.roi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(207, 136, 74, 0.55), rgba(200, 120, 66, 0.12));
+  outline: none;
+  cursor: pointer;
+}
+
+.roi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0b66f, #cf884a, #c87842);
+  border: 2px solid #0a0e27;
+  box-shadow: 0 0 12px rgba(207, 136, 74, 0.65), 0 0 24px rgba(200, 120, 66, 0.32);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.roi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.roi-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0b66f, #cf884a, #c87842);
+  border: 2px solid #0a0e27;
+  box-shadow: 0 0 12px rgba(207, 136, 74, 0.65), 0 0 24px rgba(200, 120, 66, 0.32);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.roi-slider::-moz-range-thumb:hover {
+  transform: scale(1.15);
+}
